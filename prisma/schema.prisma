@@ -1,0 +1,26 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model AccountFeature {
+  accountId     Int     @id @map("account_id")
+  initBalance   Float   @map("init_balance")
+  isFraud       Boolean @map("is_fraud")
+  txBehaviorId  Int     @map("tx_behavior_id")
+  txSent        Float   @map("tx_sent")
+  txReceived    Float   @map("tx_received")
+  totalSent     Float   @map("total_sent")
+  totalReceived Float   @map("total_received")
+  cycleAlerts   Float   @map("cycle_alerts")
+  avgTxGap      Float   @map("avg_tx_gap")
+
+  @@map("account_features")
+  @@index([isFraud])
+  @@index([cycleAlerts])
+}
+

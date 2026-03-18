@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+pydantic
+pandas
+numpy
+networkx
+fpdf2
+psycopg[binary]
+joblib
+scikit-learn
+lightgbm

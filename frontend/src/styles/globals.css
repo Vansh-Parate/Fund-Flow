@@ -1,0 +1,246 @@
+@import url("https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Surfaces */
+  --page-bg: #f5f4f0;
+  --card-bg: #fdfcf9;
+  --surface: #efede8;
+  --surface-hover: #e8e5df;
+
+  /* Borders — use sparingly */
+  --border: #e2dfd8;
+  --border-strong: #d4d0c8;
+
+  /* Text */
+  --text-primary: #1c1917;
+  --text-secondary: #78716c;
+  --text-muted: #a8a29e;
+  --text-dim: #c4bfb8;
+
+  /* Risk — single ramp, three intensities only */
+  --risk-high: #c2410c;
+  --risk-high-bg: #fff1ec;
+  --risk-high-border: #ffd4c0;
+
+  --risk-medium: #92400e;
+  --risk-medium-bg: #fefce8;
+  --risk-medium-border: #fde68a;
+
+  --risk-low: #3d6b4f;
+  --risk-low-bg: #f0fdf4;
+  --risk-low-border: #bbf7d0;
+
+  /* Single accent — selected state + active nav */
+  --accent: #44403c;
+  --accent-bg: #efede8;
+  --accent-strong: #1c1917;
+
+  /* ML / SHAP bars — two colors only */
+  --shap-fraud: #c2410c;
+  --shap-safe: #5c7a65;
+
+  /* Shadows */
+  --shadow-card: 0 1px 3px rgba(28, 25, 23, 0.06), 0 1px 2px rgba(28, 25, 23, 0.04);
+  --shadow-drawer: 0 4px 16px rgba(28, 25, 23, 0.08);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: "Figtree", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji",
+    "Segoe UI Emoji";
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background: var(--page-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+.mono {
+  font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
+  border: none;
+  padding: 20px 24px;
+}
+
+.surface {
+  background: var(--surface);
+  border-radius: 8px;
+  border: none;
+}
+
+.surface:hover {
+  background: var(--surface-hover);
+}
+
+.pill {
+  font-family: "Figtree", sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid;
+  display: inline-block;
+}
+
+.pill-high {
+  background: var(--risk-high-bg);
+  color: var(--risk-high);
+  border-color: var(--risk-high-border);
+}
+
+.pill-medium {
+  background: var(--risk-medium-bg);
+  color: var(--risk-medium);
+  border-color: var(--risk-medium-border);
+}
+
+.pill-low {
+  background: var(--risk-low-bg);
+  color: var(--risk-low);
+  border-color: var(--risk-low-border);
+}
+
+.pill-pattern {
+  background: var(--surface);
+  color: var(--text-secondary);
+  border-color: var(--border);
+}
+
+.topbar {
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-link {
+  font-family: "Figtree", sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+  transition: color 150ms, border-color 150ms;
+}
+
+.nav-link:hover {
+  color: var(--text-primary);
+}
+
+.nav-link.active {
+  color: var(--text-primary);
+  font-weight: 500;
+  border-bottom-color: var(--text-primary);
+}
+
+.badge-live {
+  background: var(--risk-low-bg);
+  border: 1px solid var(--risk-low-border);
+  color: var(--risk-low);
+  font-family: "Geist Mono", monospace;
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+}
+
+.score-bar-track {
+  width: 64px;
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.score-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+}
+
+.shap-bar-track {
+  height: 6px;
+  background: var(--surface);
+  border-radius: 3px;
+  width: 100px;
+  overflow: hidden;
+}
+
+.shap-bar-fill.fraud-push {
+  background: var(--shap-fraud);
+}
+
+.shap-bar-fill.fraud-suppress {
+  background: var(--shap-safe);
+}
+
+.drawer {
+  background: var(--card-bg);
+  border-radius: 12px;
+  border-left: 3px solid var(--text-primary);
+  box-shadow: var(--shadow-drawer);
+  padding: 20px 24px;
+}
+
+.drawer-stat {
+  background: var(--surface);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+
+.drawer-stat-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+  font-family: "Figtree", sans-serif;
+}
+
+.drawer-stat-value {
+  font-family: "Geist Mono", monospace;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.drawer-stat-value.risk {
+  color: var(--risk-high);
+}
+
+.scroll-thin::-webkit-scrollbar {
+  width: 4px;
+}
+.scroll-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 2px;
+}
+
+/* Table row states */
+tr {
+  background: transparent;
+}
+
+tr:hover td {
+  background: var(--surface);
+}
+
+tr.selected td {
+  background: var(--surface);
+}
+
